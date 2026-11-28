@@ -377,3 +377,8 @@ img { display: block; }
 .ins { align-items: start; }
 .ring { display: flex; flex-direction: column; align-items: center; gap: 6px; white-space: nowrap; font-size: 12px; padding-top: 8px; }
 .ring svg { display: block; }
+
+/* group arrows as in the design: right after the label */
+.nav button[data-act="grp"] { grid-template-columns: 34px auto auto; justify-content: start; }
+.nav .chev { width: 20px; height: 20px; justify-self: start; margin: 2px 0 0 8px; color: #9a9a9a; }
+.nav .chev svg { width: 18px; height: 18px; stroke-width: 1.8; }
