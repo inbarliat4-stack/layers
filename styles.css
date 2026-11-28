@@ -367,3 +367,4 @@ img { display: block; }
 .collapse:hover { background: var(--pri); }
 .folder { width: 112px; height: 72px; padding: 16px 10px 6px; hyphens: auto; overflow-wrap: anywhere; }
 .folders { gap: 20px 16px; }
+.folders { padding-top: 8px; }

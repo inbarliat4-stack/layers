@@ -305,7 +305,7 @@
       const FOLDERS = [["progress", "Progress Reports"], ["fin", "Financial Reports"], ["stake", "Stakeholder Reports"], ["post", "Post-Implementation"], ["exec", "Executive Summary"]];
       const list = S.files.filter((f) => f.project === pid && (!UI.folder || f.folder === UI.folder));
       body = `<section class="card"><div class="card-h"><span class="t" style="color:var(--pri)">Project Files</span><span style="display:flex;gap:6px"><button class="icon-btn" data-act="folder-clear" aria-label="Show all files" title="All files">${I.filter}</button><button class="icon-btn" data-act="upload" data-p="${pid}" aria-label="Upload a file" title="Upload">${I.upload}</button></span></div><div class="card-b" style="display:grid;gap:18px">
-        <div class="folders">${FOLDERS.map(([k, l]) => `<button class="folder" data-act="folder" data-k="${k}" aria-pressed="${UI.folder === k}">${l}<small>${S.files.filter((f) => f.project === pid && f.folder === k).length} files</small></button>`).join("")}</div>
+        <div class="folders">${FOLDERS.map(([k, l]) => `<button class="folder" data-act="folder" data-k="${k}" aria-pressed="${UI.folder === k}">${l}<small>${((n) => `${n} file${n === 1 ? "" : "s"}`)(S.files.filter((f) => f.project === pid && f.folder === k).length)}</small></button>`).join("")}</div>
         <div><p class="hint" style="margin-bottom:10px">${UI.folder ? `${FOLDERS.find(([k]) => k === UI.folder)[1]} · <button class="more" style="display:inline;color:var(--pri)" data-act="folder-clear">show all</button>` : "Latest opened files"}</p><div class="docs">${list.map(docIcon).join("") || '<span class="hint">This folder is empty. Use the upload button to add a file.</span>'}</div></div>
       </div></section>${feed(pid)}`;
     }
