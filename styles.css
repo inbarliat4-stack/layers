@@ -365,3 +365,5 @@ img { display: block; }
 .side { z-index: 10; }
 .collapse { box-shadow: 0 2px 6px rgba(0,0,0,.2); }
 .collapse:hover { background: var(--pri); }
+.folder { width: 112px; height: 72px; padding: 16px 10px 6px; hyphens: auto; overflow-wrap: anywhere; }
+.folders { gap: 20px 16px; }

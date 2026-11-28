@@ -5,7 +5,7 @@
    a visible "Add member" action, and Chat (private) kept apart from the Feed (project-wide). */
 (() => {
   "use strict";
-  const KEY = "layers:v1";
+  const KEY = "layers:v2";
   const $ = (s, r = document) => r.querySelector(s);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const go = (h) => { location.hash = h; };
@@ -75,7 +75,7 @@
   const T = (title, project, who, start, due, priority, status, comment, fresh = false) => ({ id: uid("t"), title, project, who, start: D(start), due: D(due), priority, status, comment, fresh, done: status === "done" });
   function seed() {
     return {
-      v: 1, collapsed: false, space: "My space",
+      v: 2, collapsed: false, space: "My space",
       team: { pg: ["maya", "mihai", "liat", "matias", "lory", "sarah", "alex"], loop: ["maya", "liat", "sarah", "yoav"], hm: ["maya", "lory", "alex"], hrp: ["maya", "matias"], pws: ["maya", "liat", "yoav", "mihai"] },
       tasks: [
         T("Draft P&G brief", "pg", "liat", -1, 0, "high", "progress", "Advise PM"),
@@ -95,6 +95,7 @@
         T("Set up analytics", "pws", "mihai", -1, 4, "medium", "todo", ""),
       ],
       files: [
+        ...["loop","hm","hrp","pws"].flatMap((p) => [["Brief","stake"],["Weekly Report","progress"],["Budget","fin"],["Timeline","progress"],["Client feedback","post"],["Status summary","exec"]].map(([n,f],k) => ({ id: uid("f"), name: n, folder: f, project: p, at: D(-k) }))),
         ...["Weekly Report", "Meeting Summary", "Project overview", "Brief", "Strategy", "Marketing Plan", "Budget", "P&G", "Project Timeline"].map((n, k) => ({ id: uid("f"), name: n, folder: ["progress", "progress", "exec", "stake", "exec", "post", "fin", "fin", "progress"][k], project: "pg", at: D(-k) })),
       ],
       feed: [
@@ -130,7 +131,7 @@
     };
   }
   let S = load();
-  function load() { try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && d.v === 1) return d; } catch (e) { /* ignore */ } return seed(); }
+  function load() { try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && d.v === 2) return d; } catch (e) { /* ignore */ } return seed(); }
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* ignore */ } };
   const UI = { open: { projects: false, teams: false, insights: false }, drawer: null, chat: null, taskTab: "mine", prio: "", status: "", proj: "", folder: "", mailBox: "in", mail: null, feedOpen: true, calDay: TODAY, calWeek: 0 };
 
