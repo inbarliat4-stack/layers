@@ -372,3 +372,8 @@ img { display: block; }
 /* group arrows: small and centred on the row */
 .nav .chev { width: 16px; height: 16px; display: grid; place-items: center; color: #8a8a8a; align-self: center; justify-self: end; margin-right: 4px; }
 .nav .chev svg { width: 14px; height: 14px; stroke-width: 2.2; color: inherit; }
+
+/* insight rings: label under the ring, row aligned to the top */
+.ins { align-items: start; }
+.ring { display: flex; flex-direction: column; align-items: center; gap: 6px; white-space: nowrap; font-size: 12px; padding-top: 8px; }
+.ring svg { display: block; }
