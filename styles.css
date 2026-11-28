@@ -382,3 +382,12 @@ img { display: block; }
 .nav button[data-act="grp"] { grid-template-columns: 34px auto auto; justify-content: start; }
 .nav .chev { width: 20px; height: 20px; justify-self: start; margin: 2px 0 0 8px; color: #9a9a9a; }
 .nav .chev svg { width: 18px; height: 18px; stroke-width: 1.8; }
+
+/* softer member cards */
+.member { background: linear-gradient(180deg, #f4f3ff 0%, #e6e4ff 55%, #d6d3ff 100%); display: flex; flex-direction: column; align-items: center; border: 1px solid #e2e0ff; box-shadow: 0 2px 8px rgba(104,101,246,.08); }
+.member b { color: #3d3a9e; text-shadow: none; }
+.member .handle { color: #6865f6; text-shadow: none; }
+.member .role { background: #fff; color: #555; }
+.member .stats { margin-top: auto; width: calc(100% + 16px); border-top: 1px solid #e2e0ff; }
+.member .stats b { color: #6865f6; }
+.member .stats span { color: #77749c; }
